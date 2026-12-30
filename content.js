@@ -24,12 +24,12 @@
     }
   }
 
-  if (steamID) {
+  if (steamID && /^\d{17}$/.test(steamID)) {
     observeAndInsertButton(steamID);
   }
 
 function observeAndInsertButton(id) {
-  const observer = new MutationObserver(() => {
+  const insert = () => {
     const statusBlock = document.querySelector('.responsive_status_info');
 
     if (statusBlock && !document.getElementById('cybershoke-btn')) {
@@ -56,7 +56,7 @@ function observeAndInsertButton(id) {
       });
 
       btn.onclick = () => {
-        window.open(`https://cybershoke.net/${id}`, '_blank');
+        window.open(`https://cybershoke.net/${id}`, '_blank', 'noopener,noreferrer');
       };
 
       const wrapper = document.createElement('div');
@@ -69,9 +69,11 @@ function observeAndInsertButton(id) {
 
       observer.disconnect();
     }
-  });
+  };
 
+  const observer = new MutationObserver(insert);
   observer.observe(document.body, { childList: true, subtree: true });
+  insert();
 }
 
 
