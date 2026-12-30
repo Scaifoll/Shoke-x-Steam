@@ -1,75 +1,15 @@
-# Build Instructions
+# Steam → CYBERSHOKE
 
-## Operating System  
-- Windows 10 / 11 (Recommended)  
-- macOS 12+ or Linux Ubuntu 20.04+ (Optional)
+Open the matching CYBERSHOKE profile straight from a Steam Community profile. The extension adds a **Перейти на Cybershoke** button below the status block.
 
-## Tools Versions  
-- Node.js: v18.x.x  
-- npm: v9.x.x  
-- yarn (optional): v1.22.x  
-- grunt (if used): v1.6.x
+## Load the extension
 
-## Steps to build
+1. Download the current source tree and extract it. Use the directory containing [manifest.json](manifest.json). The older ZIP inside the repository predates this version.
+2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**.
+3. Visit a Steam profile with a numeric `/profiles/` URL or a custom `/id/` URL.
 
-1. **Clone the repository:**  
-   ```bash
-      git clone https://github.com/Scaifoll/Shoke-x-Steam.git
-      cd Shoke-x-Steam
+[The content script](content.js) reads the numeric ID from the URL or embedded profile data. It checks for the anchor immediately and observes late DOM updates. The button opens a new tab only when clicked. The extension depends on Steam’s markup and does not use a Steam API key.
 
-2. **Install dependencies:**
-   Using npm:
+## Verify
 
-   ```bash
-   npm install
-   ```
-
-   Or using yarn:
-
-   ```bash
-   yarn install
-   ```
-
-3. **Build the extension:**
-   If a build script is defined in `package.json`:
-
-   ```bash
-   npm run build
-   ```
-
-   Or:
-
-   ```bash
-   yarn build
-   ```
-
-   If using Grunt:
-
-   ```bash
-   grunt build
-   ```
-
-4. **Check output:**
-   The final build of the extension will be located in the `/dist` or `/build` folder, depending on your configuration.
-
-5. **Load the extension in Opera:**
-
-   * Open Opera and go to `opera://extensions`
-   * Enable **Developer Mode** (toggle switch)
-   * Click **Load unpacked**
-   * Select the `/dist` or `/build` folder containing the `manifest.json` file
-
-6. **Verify functionality:**
-
-   * Make sure icons, popup, and scripts work correctly.
-
----
-
-## Notes
-
-* Always verify your `manifest.json` file is valid and contains all necessary icons and permissions before publishing.
-* Adjust the Node.js, npm, yarn, and grunt versions if your project requires specific versions.
-
----
-
-*This guide assumes basic familiarity with Git and command line usage.*
+Run `node --test` with Node.js 22. The [fixtures](test/content.test.cjs) simulate two supported URL formats and a malformed ID. Live Steam markup is outside the test.
